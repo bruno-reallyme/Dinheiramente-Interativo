@@ -1,0 +1,347 @@
+<!-- Dinheiramente — página HTML interativa
+     Criação: Bruno Reallyme — criador do Universo Reallyme
+     Site: https://universoreallyme.com.br
+     Instruções: Salve este arquivo como dinheiramente.html e abra no navegador.
+-->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dinheiramente — Educação Financeira Para Crianças</title>
+  <style>
+    :root{--bg:#f7fbff;--card:#ffffff;--accent:#2b8cff;--muted:#6b7280}
+    body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:linear-gradient(180deg,var(--bg),#e9f3ff); color:#0f172a}
+    header{display:flex;align-items:center;gap:16px;padding:18px 24px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .mark{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#ffd166,#ff6b6b);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    main{max-width:1100px;margin:18px auto;padding:18px}
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:20px}
+    .card{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 6px 22px rgba(2,6,23,0.06)}
+    .characters{display:flex;gap:12px;flex-wrap:wrap}
+    .char{width:120px;padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#f8fbff);text-align:center;cursor:pointer;border:2px solid transparent;transition:transform .15s,box-shadow .15s}
+    .char:active{transform:translateY(2px)}
+    .char.selected{box-shadow:0 8px 30px rgba(43,140,255,0.12);border-color:rgba(43,140,255,0.18)}
+    .avatar{width:72px;height:72px;border-radius:999px;display:inline-grid;place-items:center;color:white;font-weight:700;margin-bottom:8px}
+    .alegria{background:linear-gradient(135deg,#ffcf33,#ff8a5b)}
+    .tristeza{background:linear-gradient(135deg,#7aa7ff,#4b6bff)}
+    .raiva{background:linear-gradient(135deg,#ff7b7b,#ff3b3b)}
+    .nojo{background:linear-gradient(135deg,#a0ff8a,#4bd36b)}
+    .medo{background:linear-gradient(135deg,#bfa0ff,#8a6bff)}
+    h2{margin:8px 0}
+    .lesson{display:flex;gap:12px;align-items:flex-start}
+    .lesson p{margin:0;color:var(--muted)}
+    .controls{display:flex;gap:8px;margin-top:12px}
+    button{background:var(--accent);color:white;padding:8px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    button.secondary{background:#eef3ff;color:var(--accent);border:1px solid rgba(43,140,255,0.12)}
+    footer{max-width:1100px;margin:18px auto;padding:12px;text-align:right;color:var(--muted);font-size:13px}
+    /* Quiz */
+    .quiz-stage{display:none}
+    .quiz-stage.active{display:block}
+    .progress{height:10px;background:#e6eefc;border-radius:999px;overflow:hidden}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,#ffd166,#2b8cff);width:0%}
+    .confetti{position:fixed;left:0;top:0;pointer-events:none;width:100%;height:0}
+    .credits{font-size:13px;color:#0f172a;opacity:0.85}
+    @media(max-width:880px){.grid{grid-template-columns:1fr;}.controls{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="mark">DR</div>
+      <div>
+        <div style="font-weight:800;font-size:18px">Dinheiramente</div>
+        <div style="font-size:13px;color:var(--muted)">Educação financeira e empreendedora para pequenos grandes sonhadores</div>
+      </div>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+      <a href="https://universoreallyme.com.br" target="_blank" style="text-decoration:none;color:var(--muted)">universoreallyme.com.br</a>
+      <div style="font-size:13px;color:var(--muted);">Criação: Bruno Reallyme</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <section class="card">
+        <h2>Encontre seus personagens</h2>
+        <p class="lesson">Clique nos personagens para ouvir uma dica rápida sobre dinheiro, economia e empreendedorismo. Eles falam em linguagem simples para crianças.</p>
+        <div class="characters" id="characters">
+          <!-- Characters rendered by JS -->
+        </div>
+
+        <div style="margin-top:16px">
+          <h3>Atividades</h3>
+          <div class="controls">
+            <button id="startSavings">Começar Cofrinho</button>
+            <button class="secondary" id="openShop">Abrir Mini-Oficina</button>
+            <button id="goQuiz">Ir para o Quiz Imersivo ➜</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h2>Resumo Rápido</h2>
+        <div style="margin-top:10px">
+          <strong>Objetivos:</strong>
+          <ul style="margin:8px 0 0 18px;color:var(--muted)">
+            <li>Aprender a economizar desde cedo</li>
+            <li>Entender preço x valor</li>
+            <li>Experimentar vender uma ideia</li>
+          </ul>
+        </div>
+
+        <div style="margin-top:14px">
+          <h3>Seu Cofrinho</h3>
+          <div id="savings" style="font-size:22px;margin-top:8px">R$ 0,00</div>
+          <div style="margin-top:8px">
+            <input id="depositAmount" type="number" min="0" value="5" style="width:110px;padding:6px;border-radius:8px;border:1px solid #e6eefc" />
+            <button id="depositBtn" class="secondary">Depositar</button>
+          </div>
+        </div>
+
+        <div style="margin-top:14px">
+          <h3>Mini-Oficina</h3>
+          <div style="color:var(--muted);margin-top:6px">Crie um produto, escolha preço e veja lucro simulado.</div>
+          <div style="margin-top:8px">
+            <input id="productName" placeholder="Nome do produto" style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6eefc;margin-bottom:6px" />
+            <input id="cost" type="number" placeholder="Custo (R$)" min="0" style="width:48%;padding:8px;border-radius:8px;border:1px solid #e6eefc;margin-right:4%" />
+            <input id="price" type="number" placeholder="Preço (R$)" min="0" style="width:48%;padding:8px;border-radius:8px;border:1px solid #e6eefc" />
+            <button id="simulate" style="margin-top:8px">Simular Venda</button>
+            <div id="simulateResult" style="margin-top:8px;color:var(--muted)"></div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+
+    <!-- Quiz full-screen modal area -->
+    <div id="quiz" style="margin-top:22px" class="card">
+      <h2>Quiz Imersivo — Dinheiramente</h2>
+      <div style="color:var(--muted)">Responda e ganhe estrelas! Cada personagem te guia por temas diferentes.</div>
+
+      <div style="margin-top:12px">
+        <div class="progress" aria-hidden><i id="bar"></i></div>
+      </div>
+
+      <div id="quizContainer" style="margin-top:16px">
+        <!-- quiz stages rendered by JS -->
+      </div>
+    </div>
+
+  </main>
+
+  <div class="confetti" id="confetti"></div>
+
+  <footer>
+    <div class="credits">Criação: Bruno Reallyme — Criador do Universo Reallyme · <a href="https://universoreallyme.com.br" target="_blank">universoreallyme.com.br</a></div>
+  </footer>
+
+  <script>
+    // --- Data and characters (Portuguese names familiar to 'Divertidamente')
+    const characters = [
+      {id:'alegria', name:'Alegria', colorClass:'alegria', tip:'Quando você guarda um pouco do seu dinheiro, consegue comprar coisas que realmente quer depois!'},
+      {id:'tristeza', name:'Tristeza', colorClass:'tristeza', tip:'Economizar também é sobre escolher o que é mais importante para você.'},
+      {id:'raiva', name:'Raiva', colorClass:'raiva', tip:'Planejar ajuda quando as coisas saem do esperado. Respire e revise o orçamento.'},
+      {id:'nojo', name:'Nojinho', colorClass:'nojo', tip:'Compare preços: às vezes o mais barato não é o melhor custo-benefício.'},
+      {id:'medo', name:'Medo', colorClass:'medo', tip:'Comece pequeno. Empreender não precisa assustar: teste ideias simples.'}
+    ];
+
+    // Audio: simple sound generator
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(freq=440, type='sine', duration=0.12, gain=0.08){
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = type; o.frequency.value = freq;
+      g.gain.value = gain;
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + duration);
+    }
+    function playClick(){ playTone(880,'square',0.06,0.06); }
+    function playSuccess(){ playTone(880,'sine',0.12,0.08); setTimeout(()=>playTone(1320,'sine',0.08,0.06),80); }
+    function playError(){ playTone(220,'sawtooth',0.2,0.12); }
+
+    // render characters
+    const charsEl = document.getElementById('characters');
+    characters.forEach(c=>{
+      const el = document.createElement('div'); el.className='char'; el.dataset.id=c.id;
+      el.innerHTML = `<div class='avatar ${c.colorClass}'>${c.name[0]}</div><div style='font-weight:700'>${c.name}</div><div style='font-size:13px;color:var(--muted)'>Clique para ouvir</div>`;
+      el.addEventListener('click',()=>{
+        selectChar(el,c);
+      });
+      charsEl.appendChild(el);
+    });
+
+    function selectChar(el, c){
+      document.querySelectorAll('.char').forEach(x=>x.classList.remove('selected'));
+      el.classList.add('selected');
+      playClick();
+      speakTip(c.tip);
+    }
+
+    // text-to-speech with simple Web Speech API fallback
+    function speakTip(text){
+      if('speechSynthesis' in window){
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'pt-BR'; u.rate = 0.95; u.pitch = 1.1;
+        window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+      } else {
+        // fallback: short beep + show toast
+        playTone(660,'sine',0.08,0.04);
+        alert(text);
+      }
+    }
+
+    // Savings Coffin (cofrinho)
+    let savings = 0.00;
+    const savingsEl = document.getElementById('savings');
+    document.getElementById('depositBtn').addEventListener('click',()=>{
+      const amt = parseFloat(document.getElementById('depositAmount').value) || 0;
+      if(amt <= 0){ playError(); alert('Digite um valor positivo para depositar.'); return; }
+      savings = Math.round((savings + amt) * 100) / 100;
+      savingsEl.textContent = `R$ ${savings.toFixed(2).replace('.',',')}`;
+      playSuccess();
+    });
+
+    // Mini-Oficina simulation
+    document.getElementById('simulate').addEventListener('click',()=>{
+      playClick();
+      const name = document.getElementById('productName').value.trim() || 'Seu Produto';
+      const cost = parseFloat(document.getElementById('cost').value) || 0;
+      const price = parseFloat(document.getElementById('price').value) || 0;
+      if(price <= 0){ playError(); document.getElementById('simulateResult').textContent='Digite um preço válido.'; return; }
+      const profit = Math.round((price - cost) * 100)/100;
+      const margin = cost > 0 ? Math.round((profit / cost)*100) : 100;
+      const msg = `${name}: lucro por unidade R$ ${profit.toFixed(2).replace('.',',')}. Margem aproximada ${margin}%`;
+      document.getElementById('simulateResult').textContent = msg;
+    });
+
+    // Start cofrinho animation for kids
+    document.getElementById('startSavings').addEventListener('click',()=>{
+      playClick();
+      const add = 1 + Math.floor(Math.random()*9); // add small random amount
+      savings = Math.round((savings + add) * 100)/100;
+      savingsEl.textContent = `R$ ${savings.toFixed(2).replace('.',',')}`;
+      speakTip(`Você ganhou R$${add},00 de incentivo! Continue guardando.`);
+    });
+
+    // Quiz content
+    const quizQuestions = [
+      {id:1, char:'alegria', q:'O que é economizar?', options:['Guardar parte do dinheiro para depois','Gastar tudo agora','Pedir emprestado sempre'], a:0},
+      {id:2, char:'tristeza', q:'Qual é uma boa razão para comparar preços?', options:['Achar o melhor custo-benefício','Porque é divertido','Para atrasar a compra'], a:0},
+      {id:3, char:'raiva', q:'O que é lucro?', options:['A diferença entre preço e custo','Todo o dinheiro recebido','Uma conta bancária'], a:0},
+      {id:4, char:'nojo', q:'Se fabricar um produto por R$5 e vender por R$8, qual é o lucro por unidade?', options:['R$3','R$13','R$-3'], a:0},
+      {id:5, char:'medo', q:'Empreender começa com:', options:['Uma ideia pequena e teste','Um grande investimento imediato','Nada, só sorte'], a:0}
+    ];
+
+    const quizContainer = document.getElementById('quizContainer');
+    const bar = document.getElementById('bar');
+    let qi = 0, score = 0;
+
+    function renderQuiz(){
+      quizContainer.innerHTML = '';
+      quizQuestions.forEach((q, idx)=>{
+        const stage = document.createElement('div');
+        stage.className = 'quiz-stage' + (idx===0 ? ' active' : '');
+        stage.id = 'stage-'+idx;
+        stage.innerHTML = `<h3>${characters.find(c=>c.id===q.char).name} diz:</h3><p style='color:var(--muted)'>${q.q}</p><div style='margin-top:8px' id='opts-${idx}'></div><div style='margin-top:12px'><button class='secondary' data-next='${idx}'>Próxima</button></div>`;
+        quizContainer.appendChild(stage);
+        const opts = stage.querySelector('#opts-'+idx);
+        q.options.forEach((o, oi)=>{
+          const b = document.createElement('button'); b.style.width='100%'; b.style.margin='6px 0'; b.textContent = o; b.addEventListener('click',()=>selectAnswer(idx, oi, b));
+          opts.appendChild(b);
+        });
+      });
+
+      document.querySelectorAll('.quiz-stage .secondary').forEach(btn=>{
+        btn.addEventListener('click',(e)=>{ const i = parseInt(btn.dataset.next); gotoStage(i+1); });
+      });
+
+      updateProgress();
+    }
+
+    function selectAnswer(stageIdx, optionIdx, btn){
+      // prevent multiple answers
+      const stage = document.getElementById('stage-'+stageIdx);
+      if(stage.dataset.answered) return;
+      stage.dataset.answered = '1';
+      playClick();
+      const q = quizQuestions[stageIdx];
+      const correct = optionIdx === q.a;
+      if(correct){ score++; playSuccess(); btn.style.border='2px solid #24b47e'; }
+      else { playError(); btn.style.border='2px solid #ff6b6b'; }
+      // highlight correct
+      const opts = stage.querySelectorAll('button');
+      opts.forEach((b, i)=>{ if(i===q.a) b.style.fontWeight='700'; b.disabled=true; });
+      updateProgress();
+      // auto-next short delay
+      setTimeout(()=>{ gotoStage(stageIdx+1); }, 900);
+    }
+
+    function gotoStage(idx){
+      const total = quizQuestions.length;
+      if(idx >= total){ finishQuiz(); return; }
+      document.querySelectorAll('.quiz-stage').forEach((s,i)=> s.classList.toggle('active', i===idx));
+      qi = idx; updateProgress();
+    }
+
+    function updateProgress(){
+      const total = quizQuestions.length;
+      const answered = document.querySelectorAll('.quiz-stage[data-answered="1"]').length;
+      const pct = Math.round((answered / total) * 100);
+      bar.style.width = pct + '%';
+    }
+
+    function finishQuiz(){
+      // show result screen
+      quizContainer.innerHTML = `<div style='text-align:center;padding:18px'><h2>Parabéns!</h2><p style='color:var(--muted)'>Você completou o Quiz Imersivo.</p><div style='font-size:28px;margin-top:10px'>⭐ ${score} / ${quizQuestions.length}</div><div style='margin-top:12px'><button id='share' style='margin-right:8px'>Salvar Resultado</button><button id='tryAgain' class='secondary'>Tentar Novamente</button></div></div>`;
+      playSuccess();
+      fireConfetti();
+      document.getElementById('tryAgain').addEventListener('click',()=>{ location.reload(); });
+      document.getElementById('share').addEventListener('click',()=>{ downloadResult(); });
+    }
+
+    // confetti effect (simple)
+    function fireConfetti(){
+      const container = document.getElementById('confetti');
+      container.style.height = '0';
+      for(let i=0;i<40;i++){
+        const el = document.createElement('div');
+        el.textContent = '🎉';
+        el.style.position='absolute';
+        el.style.left = (10 + Math.random()*80)+'%';
+        el.style.top = '-20px';
+        el.style.fontSize = (12 + Math.random()*26)+'px';
+        el.style.opacity = Math.random()+0.4;
+        el.style.transform = `rotate(${Math.random()*360}deg)`;
+        el.style.transition = `transform 1500ms linear, top 1500ms linear, left 1500ms ease-in`;
+        container.appendChild(el);
+        setTimeout(()=>{
+          el.style.top = (60 + Math.random()*60)+'%';
+          el.style.left = (Math.random()*90)+'%';
+          el.style.transform = `rotate(${Math.random()*720}deg) translateY(30px)`;
+        }, 20);
+        setTimeout(()=>el.remove(),1800);
+      }
+    }
+
+    function downloadResult(){
+      const data = {score, total: quizQuestions.length, date: new Date().toISOString()};
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+      a.download = 'dinheiramente-resultado.json'; a.click();
+    }
+
+    // start quiz button
+    document.getElementById('goQuiz').addEventListener('click',()=>{
+      renderQuiz();
+      // scroll to quiz
+      document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+      playClick();
+    });
+
+    // init accessibility: resume audio context on first user gesture
+    document.addEventListener('click',()=>{ if(audioCtx.state==='suspended') audioCtx.resume(); }, {once:true});
+
+  </script>
+</body>
+</html>
